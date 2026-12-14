@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6a020dc32ee88dbfd8887c8207e5fb32c89e0f486200a158295796d54bd2c098",
-      "source": {
-        "revision": "b25da5068931aa41842a570823fe794979bf7999",
-        "path": "README.md",
-        "sha256": "85c0103e8d6d9b322a2e64b7fd7b03f11cdeee79d926068d6a90e0565c7d0e41",
-        "authors": [
-          "Tung T. Nguyen",
-          "Nguyễn Duy Tân"
-        ],
-        "locator": "Section Two, printed page four. Remark Two dot Two asks the question, and Definition Two dot One gives the four conditions.",
-        "prior_credit": "Tung T. Nguyen and Nguyễn Duy Tân posed the question. The remark cites a result about normal matrices by Ján Mináč, Lyle Muller, Tung T. Nguyen and Federico W. Pasini. 原问题由 Tung T. Nguyen 与 Nguyễn Duy Tân 提出。备注引用了 Ján Mináč、Lyle Muller、Tung T. Nguyen 与 Federico W. Pasini 关于正规矩阵的结果。"
-      },
       "reading": {
         "en": {
           "statement": "For every finite abelian group $G$ written additively, let $\\widehat G=\\operatorname{Hom}(G,\\mathbb C^\\times)$ be its full character group. Let $\\mathcal K$ be a partition of $G$ and $\\mathcal X$ a partition of $\\widehat G$ satisfying the assumptions below.\n\nMust the sum\n$$\n\\Omega_K(\\chi)=\\sum_{k\\in K}\\chi(k)\n$$\nbe constant on $X$ for every $K\\in\\mathcal K$ and every $X\\in\\mathcal X$?",
@@ -36,7 +23,44 @@
           "title": "超类特征标和在特征标分块上的常值性",
           "value": "这一蕴涵决定了超类求和条件是否能从定义中的其余条件推出，也联系了按特征标分块求和与按群元素分块求和这两种操作。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "单点块上的常值性包含相同元素的比较。平凡群时两侧各恰有一块。三阶循环群的单点分拆允许非零单点块在取负下交换，符合冻结范围。",
+        "correspondence": {
+          "conclusion": "对每个 K 与每个 X，Ω_K 在 X 上为常值。Lean 量化任意同属 X 的 χ、ψ，并令两者对 K 的复值和相等。原文随后对每对 i、j 使用 Ω_j(X_i)，明确了群块与特征标块的独立量化。 https://arxiv.org/pdf/2508.10348v1#page=4",
+          "correspondence": "函数空间取各自分块上的常值函数，以块示性函数为基。有限阿贝尔群的特征标展开把 𝒳 的块示性函数送到 σ_X。第三项给出像的包含，第二项给出相等维数，所以每个 K 的示性函数有块常值的展开系数。其系数为 Ω_K 的复共轭除以群阶，得到第四项。",
+          "definitions": "G 为有限阿贝尔加法群，Ĝ 是到非零复数乘法群的全体特征标。𝒦 与 𝒳 分别分拆 G 与 Ĝ。σ_X 在固定特征标块 X 上对特征标求和，Ω_K 在固定群块 K 上对元素求和。两种和均取复数值。 https://arxiv.org/pdf/2508.10348v1#page=4",
+          "hypotheses": "两个分拆的块非空并唯一覆盖各自全域。定义 2.1 的前三项依次是 {0} 为群块、两侧块数相等、每个 σ_X 在每个 K 上为常值。Lean 将这些要求逐项置于蕴含的前件。 https://arxiv.org/pdf/2508.10348v1#page=4",
+          "reviewer": "site-review-tjr0RU6RFn2WG5CivqfkotLUylU8gl3jTRMjh8gS6Zo",
+          "scope": "本次审核依据冻结 README 题目区、Target、管理登记、固定论文与业务请求。定义后紧邻的取负对称假设用于凯莱图研究，备注通过定义编号指定其前提。本条与同篇论文讨论图素性及零特征值的第 4.17 问各有独立量词和结论。数学审计依据固定文本与有限傅里叶论证。 https://arxiv.org/pdf/2508.10348v1#page=4 https://arxiv.org/pdf/2508.10348v1#page=19",
+          "source_statement": "Tung T. Nguyen 与 Nguyễn Duy Tân 的《Supercharacters of finite abelian groups and applications to spectra of U-unitary Cayley graphs》，arXiv 第一版，2025 年 8 月 14 日。第二节印刷页与 PDF 页均为第 4 页。备注 2.2 询问定义 2.1 的第四项能否由其余条件推出。 https://arxiv.org/pdf/2508.10348v1#page=4"
+        },
+        "dependencies": "Target 导入 Mathlib，以 AddCommGroup、Fintype、Multiplicative、MonoidHom、复数的单位类型和 Finset 表述量词与求和。数学推导用有限阿贝尔群特征标的正交性、有限维线性代数和复共轭。业务准备目录提供固定 Target 与出版请求。此前审阅回执记录了同一傅里叶逆变换论证。",
+        "domains": "G 遍历任意有限阿贝尔群，包含平凡群。特征标是从加法群到复单位群的同态。群块与特征标块可以有不同的块大小，群块可以在取负下移到另一块。",
+        "evidence": {
+          "audit_sha256": "1bb5cc75412f229c3dd5b1e8b9c6e156b2b4f9e23ab9c1ff04fbe8c0f62903ff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "27180617b44d83ce51ee4f00e0e2b2953b66f5816b291e2489abfe67c7b7d15d"
+        },
+        "nonvacuity": "任意有限阿贝尔群的两侧单点分拆满足全部前提，因为群与全体特征标等势。三阶循环群还可在两侧各取单位单点块与其余两元素成块，第三项由原始三次单位根与其平方之和等于负一得到。",
+        "preparer": "site-publication-b25da5068931aa41842a570823fe794979bf7999",
+        "reviewer": "site-review-tjr0RU6RFn2WG5CivqfkotLUylU8gl3jTRMjh8gS6Zo",
+        "source_sha256": "85c0103e8d6d9b322a2e64b7fd7b03f11cdeee79d926068d6a90e0565c7d0e41",
+        "target_digest": "6a020dc32ee88dbfd8887c8207e5fb32c89e0f486200a158295796d54bd2c098"
+      },
+      "source": {
+        "authors": [
+          "Tung T. Nguyen",
+          "Nguyễn Duy Tân"
+        ],
+        "locator": "Section Two, printed page four. Remark Two dot Two asks the question, and Definition Two dot One gives the four conditions.",
+        "path": "README.md",
+        "prior_credit": "Tung T. Nguyen and Nguyễn Duy Tân posed the question. The remark cites a result about normal matrices by Ján Mináč, Lyle Muller, Tung T. Nguyen and Federico W. Pasini. 原问题由 Tung T. Nguyen 与 Nguyễn Duy Tân 提出。备注引用了 Ján Mináč、Lyle Muller、Tung T. Nguyen 与 Federico W. Pasini 关于正规矩阵的结果。",
+        "revision": "b25da5068931aa41842a570823fe794979bf7999",
+        "sha256": "85c0103e8d6d9b322a2e64b7fd7b03f11cdeee79d926068d6a90e0565c7d0e41"
+      },
+      "state": "ready",
+      "target_digest": "6a020dc32ee88dbfd8887c8207e5fb32c89e0f486200a158295796d54bd2c098"
     }
   }
 }
