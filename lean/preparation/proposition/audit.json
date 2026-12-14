@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "平凡群含 0 并只有一个特征标。有限阿贝尔群可含任意有限阶元素，群阶可以为一。",
+      "clause": "finite-abelian-group-and-dual",
+      "conclusion": "G 的每个复乘法特征标唯一属于此 Lean 类型，反向将同态沿 Multiplicative.ofAdd 取值即得原文特征标。",
+      "definitions": "Multiplicative G 把乘法记号解释为 G 的加法。到 ℂˣ 的 MonoidHom 保持单位和乘积，展开即 χ(0)=1 与 χ(g+h)=χ(g)χ(h)。",
+      "dependencies": "使用加法群到乘法写法的转换、MonoidHom 与 ℂˣ 到 ℂ 的取值转换。",
+      "hypotheses": "Fintype G 给出 G 的有限性。任意 χ(g) 的阶整除 g 的阶，因此复数绝对值为一。",
+      "nonvacuity": "三阶循环群由生成元的像在三个三次单位根中选择，给出三个特征标及全部可能。",
+      "quantifiers": "全称量化 G 及其阿贝尔加法群结构和有限类型结构。由 G 定义完整的特征标类型。",
+      "scope_and_credit": "README 第 5 行首句与 Target 第 4 至 5 行逐字命中。群及对偶群来自 Nguyen 与 Tân 的定义 2.1。 https://arxiv.org/pdf/2508.10348v1#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "全域是单点时唯一合法分拆只有一个块。∀ χ 扫过完整的同态类型，包括平凡特征标。",
+      "clause": "partitions",
+      "conclusion": "两侧恰对应普通集合分拆。有限群的复特征标由有限个元素在各自有限的单位根集合中的取值决定，因此其全体也可由有限块族覆盖。",
+      "definitions": "Finset (Finset G) 与 Finset (Finset Character) 表示无重复的有限块族。存在唯一条件给出覆盖及两两不交。",
+      "dependencies": "使用 Finset.Nonempty、成员关系和 ExistsUnique。每个分拆的块示性函数线性独立并张成其块常值函数空间。",
+      "hypotheses": "见证的合取同时检查块属于对应块族及元素属于该块。两个非空条件排除额外插入的空块。",
+      "nonvacuity": "两侧都取单点分拆即满足唯一覆盖和非空。三阶循环群的两侧也可分别把两个非零元素或非平凡特征标合成一块。",
+      "quantifiers": "对两个有限块集全称量化。逐 K、逐 X 要求块非空，逐 g、逐 χ 要求存在唯一包含其本身的块。",
+      "scope_and_credit": "README 第 19 行首句与 Target 第 6 至 10 行逐字命中。定义 2.1 将两侧对象指定为分拆。 https://arxiv.org/pdf/2508.10348v1#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "平凡群的唯一群块是 {0}。对非平凡群，其余群块与 {0} 不交。",
+      "clause": "zero-singleton",
+      "conclusion": "Lean 精确保留定义第一项。傅里叶像的维数论证在所给分拆与第二、三项下即成立。",
+      "definitions": "Finset.singleton (0 : G) 是只含加法单位元的有限集。",
+      "dependencies": "使用 AddCommGroup 的零元和有限集的单点构造。",
+      "hypotheses": "该前提与唯一覆盖合用，保证包含 0 的唯一块恰是 {0}。",
+      "nonvacuity": "三阶循环群可取 {0} 与其余两元素构成的分拆。",
+      "quantifiers": "对每个已给定的 G 和群块族检验同一个指定集合 {0} 的成员关系。",
+      "scope_and_credit": "README 第 19 行中的单点块要求与 Target 第 11 行逐字命中。归于定义 2.1 第一项。 https://arxiv.org/pdf/2508.10348v1#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "平凡群时块数为一。群块与特征标块无须逐块配对，块大小可变。",
+      "clause": "equal-block-count",
+      "conclusion": "等块数给出 dim V_𝒳 = dim V_𝒦。受限 T 单射且由第三项取值于 V_𝒦，所以是满射。",
+      "definitions": "Finset.card 计算整个块族的块数。每个块的示性函数对应块常值空间的一项基向量。",
+      "dependencies": "使用 Finset.card、块示性函数基与等维有限维空间间的单射为满射。",
+      "hypotheses": "非空与唯一覆盖保证基向量分别非零、支撑互斥。任意块常值函数是这些向量的线性组合。",
+      "nonvacuity": "有限阿贝尔群的循环因子分解给出 |Ĝ| = |G|，故两侧的单点分拆满足等块数。",
+      "quantifiers": "对固定的 𝒦 与 𝒳 要求两者的自然数基数相等。",
+      "scope_and_credit": "README 第 19 行的等式与 Target 第 12 行逐字命中。归于定义 2.1 第二项。 https://arxiv.org/pdf/2508.10348v1#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K 为单点时等式反身。X 为单点时等式直接检验其唯一特征标的块常值性。",
+      "clause": "character-sum-constancy",
+      "conclusion": "对所有同块点的等式给出 σ_X ∈ V_𝒦。T(1_X)=σ_X，故对 V_𝒳 的一组基成立的目标空间成员关系通过线性延伸至全空间。",
+      "definitions": "X.sum 先在特征标块 X 内遍历 χ，将 χ 在 g 或 h 处的单位值转成复数再相加，得到 σ_X 的两个点值。",
+      "dependencies": "使用有限复数和与特征标展开的线性性。",
+      "hypotheses": "g 与 h 均属于 K，X 属于 characterBlocks，K 属于 superclasses。此等式放在蕴含的前件。",
+      "nonvacuity": "在三阶循环群令非平凡特征标取值为原始三次单位根的两种幂。它们在每个非零元素处的和为负一，因此非零块上的等式包含不同点的比较且成立。",
+      "quantifiers": "对每个 K 和每个 X 独立量化，再对同一 K 内任意 g、h 量化。",
+      "scope_and_credit": "README 第 19 至 23 行的第三项文字与 Target 第 13 至 15 行逐字命中。σ_X 取自定义 2.1 第三项。 https://arxiv.org/pdf/2508.10348v1#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "X 为单点时结论为反身等式。K 为 {0} 时每个特征标之和为 1。一般 K 的和可为复数，取共轭的推导同样适用。",
+      "clause": "superclass-sum-constancy",
+      "conclusion": "特征标正交性给出 a(χ)=|G|⁻¹ overline(∑_{k∈K}χ(k))。a 在 X 上常值，故取共轭并乘群阶即得任意 χ 与 ψ 对 K 的和相等。",
+      "definitions": "K.sum 遍历群元素 k，对固定 χ 或 ψ 在 k 处取复数值并求和。这给出 Ω_K 在两个特征标处的取值。",
+      "dependencies": "使用有限特征标的正交关系、块空间上展开的满射性和复共轭的可逆性。",
+      "hypotheses": "使用分拆、等块数及 σ_X 常值性得到 T(V_𝒳)=V_𝒦。对任意 K 的示性函数存在 a∈V_𝒳 使 T(a)=1_K。",
+      "nonvacuity": "三阶循环群的非零群块在两个非平凡特征标处的和都为负一，给出结论实际比较不同特征标的实例。",
+      "quantifiers": "对任意 K、X 以及同一 X 内任意 χ、ψ，要求在 K 上的两项和相等。",
+      "scope_and_credit": "README 第 7 至 11 行与 Target 第 16 至 18 行逐字命中。原文定义第四项及同页 Ω_j(X_i) 的约定确定全部块对，备注 2.2 提出其冗余性。此前该论文的审阅回执给出同一傅里叶证明。 https://arxiv.org/pdf/2508.10348v1#page=4",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "27180617b44d83ce51ee4f00e0e2b2953b66f5816b291e2489abfe67c7b7d15d",
+  "repository": "lean4human/L4H-20261214-165132-A7A7-SuperclassSumsAreConstantOnCharacterBlocks",
+  "reviewer_operation": "site-review-tjr0RU6RFn2WG5CivqfkotLUylU8gl3jTRMjh8gS6Zo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "修订 1、冻结提交 b25da5068931aa41842a570823fe794979bf7999、永久题号 L4H-20261214-165132-A7A7-SuperclassSumsAreConstantOnCharacterBlocks 与管理详情和来源审核回执吻合。冻结 README 的题名、英文命题、出处与假设逐字匹配业务请求和管理详情。中英文登记的题名、命题、出处与假设逐字匹配业务请求，管理详情为两种文字附加学科字段。完整 content 中的双语引用与原作者归功和业务请求一致，preview 采用简略引用。冻结 Target、业务 Target、业务请求与登记中解码后的 Lean 文本逐字节相同，含末尾换行。SHA-256 为 6a020dc32ee88dbfd8887c8207e5fb32c89e0f486200a158295796d54bd2c098，与来源坐标相符。\n\n固定 PDF 的 SHA-256 4827fb24a14cfb7599c73115bc018d320a641687907b5af0efb2a1e4060a859a 与相关题和主来源的两份 identity.json 一致。第 4 页备注 2.2 原句为 “It is unclear to us whether condition 4 in Definition 2.1 is a consequence of other conditions.” 同页定义先引入任意有限阿贝尔群及 G、Ĝ 的分拆，再列四项条件。第四项句中 “for a fixed χ ∈ X” 与求和下标 K_i 混用了索引。备注后的 Ω_j 定义，以及对任意 χ ∈ X_i 定义 Ω_j(X_i) 的用法，确定它询问对所有 K_j 与所有 X_i 的常值性。紧接定义的 K_i = −K_i 明言用于后续凯莱图研究。备注询问定义内的蕴含，冻结题也覆盖允许非对称群块的情形。命题独立于第 19 页的图素性问题，本题在相关题坐标中记为 independent。 https://arxiv.org/pdf/2508.10348v1#page=4 https://arxiv.org/pdf/2508.10348v1#page=19\n\n首页署名与登记的两位原提问者吻合。登记的 open-as-of 日期对应 2025 年 8 月 14 日的第一版所记录的提问状态。第 4 页备注将 [26, Corollary 2.1.2] 用作正规矩阵行和与列和的类比，第 24 页书目核实该文作者、题名、卷期与页码。该引文的登记角色是背景引用，给定材料中的肯定解答见此前审阅回执 closed_additions 第一项。本次以相同的数学推导复核冻结命题。业务准备件含 Target 与发布请求。本次提供的正面解答证据为文本中的数学论证，属于来源审阅。 https://arxiv.org/pdf/2508.10348v1#page=1 https://arxiv.org/pdf/2508.10348v1#page=4 https://arxiv.org/pdf/2508.10348v1#page=24\n\n取 V_𝒳 与 V_𝒦 为相应的块常值复函数空间，定义 T(a)(g) = ∑χ a(χ)χ(g)。每个 χ(g) 是有限阶单位根。对 χ ≠ ψ，选 t 使 χ(t) 与 ψ(t) 不同，平移 g ↦ g + t 将内积求和乘以 χ(t) 的共轭与 ψ(t) 的乘积，故内积为零。χ 与自身的内积为 |G|，因此 T 单射，任意 T(a) 的第 χ 个系数为 |G|⁻¹∑g T(a)(g) overline(χ(g))。由第三项，T 将 V_𝒳 映入 V_𝒦，由第二项两空间维数相等。于是 T(V_𝒳) = V_𝒦。取任一群块的示性函数，系数公式给出 |G|⁻¹ overline(Ω_K(χ)) 在每个 X 上常值。取共轭并乘 |G| 得冻结结论。第一项如原问保留，推导使用分拆、第二项与第三项。\n\n格式对照指定的 Ateş evidence.json、固定来源审核 JSON schema 和 OpenAPI 的 ProblemReviewInput。Ateş 样例记载 Daugherty 请求取得 HTTP 200，后续为 submitted，接受摘要针对去掉披露元数据的规范请求。此件采用对应的五字段请求体、双语纯文字 reading、逐字条款、supported 和 matches 审计值，并保持提议条款与审计条款一一对应。",
+  "source_digest": "85c0103e8d6d9b322a2e64b7fd7b03f11cdeee79d926068d6a90e0565c7d0e41",
+  "target_id": "proposition"
+}
