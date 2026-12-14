@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-165132-A7A7-SuperclassSumsAreConstantOnCharacterBlocks",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6a020dc32ee88dbfd8887c8207e5fb32c89e0f486200a158295796d54bd2c098",
+      "source": {
+        "revision": "b25da5068931aa41842a570823fe794979bf7999",
+        "path": "README.md",
+        "sha256": "85c0103e8d6d9b322a2e64b7fd7b03f11cdeee79d926068d6a90e0565c7d0e41",
+        "authors": [
+          "Tung T. Nguyen",
+          "Nguyễn Duy Tân"
+        ],
+        "locator": "Section Two, printed page four. Remark Two dot Two asks the question, and Definition Two dot One gives the four conditions.",
+        "prior_credit": "Tung T. Nguyen and Nguyễn Duy Tân posed the question. The remark cites a result about normal matrices by Ján Mináč, Lyle Muller, Tung T. Nguyen and Federico W. Pasini. 原问题由 Tung T. Nguyen 与 Nguyễn Duy Tân 提出。备注引用了 Ján Mináč、Lyle Muller、Tung T. Nguyen 与 Federico W. Pasini 关于正规矩阵的结果。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For every finite abelian group $G$ written additively, let $\\widehat G=\\operatorname{Hom}(G,\\mathbb C^\\times)$ be its full character group. Let $\\mathcal K$ be a partition of $G$ and $\\mathcal X$ a partition of $\\widehat G$ satisfying the assumptions below.\n\nMust the sum\n$$\n\\Omega_K(\\chi)=\\sum_{k\\in K}\\chi(k)\n$$\nbe constant on $X$ for every $K\\in\\mathcal K$ and every $X\\in\\mathcal X$?",
+          "title": "Constancy of superclass character sums on character blocks",
+          "value": "The implication determines whether the superclass sum condition is redundant in the definition. It connects sums over character blocks with sums over blocks of the group."
+        },
+        "zh": {
+          "statement": "对任意用加法记号表示的有限阿贝尔群 $G$，令 $\\widehat G=\\operatorname{Hom}(G,\\mathbb C^\\times)$ 为它的全体特征标构成的对偶群。设 $\\mathcal K$ 是 $G$ 的分拆，$\\mathcal X$ 是 $\\widehat G$ 的分拆，并满足下列假设。\n\n对每个 $K\\in\\mathcal K$ 和每个 $X\\in\\mathcal X$，和式\n$$\n\\Omega_K(\\chi)=\\sum_{k\\in K}\\chi(k)\n$$\n是否必在 $X$ 上为常值？",
+          "title": "超类特征标和在特征标分块上的常值性",
+          "value": "这一蕴涵决定了超类求和条件是否能从定义中的其余条件推出，也联系了按特征标分块求和与按群元素分块求和这两种操作。"
+        }
+      }
+    }
+  }
 }
